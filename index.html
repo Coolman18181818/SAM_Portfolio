@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam · Lee Zhe Hui — AI Engineer Intern</title>
+<meta name="description" content="Sam (Lee Zhe Hui) — Computer Science (AI) student at APU, building AI agents, automation and games.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sam · Lee Zhe Hui — AI Engineer Intern">
+<meta property="og:description" content="I build AI agents that click, type and test. Try my projects live: an LLM UI-testing agent, a playable mini-game and more.">
+<meta property="og:image" content="assets/hero/bright.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="logo">SAM<span>.</span></a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ============ HERO: cursor reveals a second world ============ -->
+<section class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+
+  <p class="hero-tag reveal-up">I build AI agents that click, type&nbsp;and&nbsp;test —<br>so people can spend their time on the&nbsp;fun&nbsp;part.</p>
+
+  <h1 class="hero-name">
+    <span class="hn-left">SAM</span>
+    <span class="hn-right">LEE</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="mono small">
+      AI ENGINEER INTERN · LEE ZHE HUI<br>
+      BSc COMPUTER SCIENCE (ARTIFICIAL INTELLIGENCE) · APU
+    </p>
+    <p class="hero-hint mono small">move your cursor — unlock the other side ✦</p>
+    <a href="#contact" class="pill">Get in touch <span>→</span></a>
+  </div>
+</section>
+
+<!-- ============ SCROLL STORY (video scrub) ============ -->
+<section class="story" id="story">
+  <div class="story-sticky">
+    <canvas id="storyCanvas" aria-hidden="true"></canvas>
+    <div class="story-captions">
+      <div class="cap" data-from="0.00" data-to="0.30">
+        <span class="mono small accent">01 — WHO</span>
+        <h2>Hi, I'm Sam.</h2>
+        <p>Computer Science student specialising in AI at Asia Pacific University, Kuala Lumpur.</p>
+      </div>
+      <div class="cap" data-from="0.33" data-to="0.63">
+        <span class="mono small accent">02 — WHAT</span>
+        <h2>I make software that does the boring clicks.</h2>
+        <p>LLM agents, Selenium automation, C# / .NET systems — and the odd hand-drawn game.</p>
+      </div>
+      <div class="cap" data-from="0.66" data-to="1.01">
+        <span class="mono small accent">03 — NEXT</span>
+        <h2>Looking for an internship.</h2>
+        <p>Dec 2026 – May 2027 · 5–6 months · full time. Scroll on and try my work yourself ↓</p>
+      </div>
+    </div>
+    <div class="story-progress"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about wrap" id="about">
+  <div class="about-grid">
+    <div>
+      <span class="mono small accent">✦ ABOUT</span>
+      <h2 class="big">Curious builder.<br>Multilingual teammate.</h2>
+      <img class="about-char" src="assets/character/sam-anime.webp" alt="Anime version of Sam doing a peace sign" loading="lazy">
+    </div>
+    <div class="about-text">
+      <p>I started in arts, switched to computer science, and found my thing in the space between the two: software that people actually enjoy using. These days that mostly means <b>AI agents with real guardrails</b> — models that can use tools, but only the tools I give them.</p>
+      <p>I speak English, Mandarin and Cantonese natively, Malay professionally, and I'm learning German. In team projects I'm usually the one fixing what nobody else wants to touch — like the broken setup script that stopped our Internship Tracker running on other PCs.</p>
+      <div class="badge-row">
+        <span class="badge live"><i></i>Available for internship · Dec 2026 – May 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills">
+    <div class="skill-col"><h4 class="mono small">LANGUAGES</h4><p>C# · Java · Python · C++ · SQL (T-SQL) · JavaScript · HTML/CSS</p></div>
+    <div class="skill-col"><h4 class="mono small">FRAMEWORKS</h4><p>.NET Framework · ASP.NET Web Forms · WinForms · ADO.NET · Java Swing</p></div>
+    <div class="skill-col"><h4 class="mono small">AI / LLM</h4><p>LLM APIs (tool use) · prompt engineering · AI agents · REST · JSON</p></div>
+    <div class="skill-col"><h4 class="mono small">TOOLS</h4><p>Git & GitHub Actions · Selenium · pytest · Docker · Linux · Visual Studio · SQL Server</p></div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work wrap" id="work">
+  <span class="mono small accent">✦ FEATURED WORK</span>
+  <h2 class="big">Don't just read about it.<br><em>Try it.</em></h2>
+
+  <!-- ---------- Project 1: Plain-English UI Tester ---------- -->
+  <article class="project" id="p-tester">
+    <header class="project-head">
+      <div>
+        <span class="mono small dim">01 · SOLO · PYTHON · LLM TOOL USE · SELENIUM · PYTEST · GITHUB ACTIONS</span>
+        <h3>Plain-English UI Tester</h3>
+        <p>Write a UI test the way you'd explain it to a colleague. An LLM agent opens Chrome, reads the page, clicks and types — then returns a pass/fail verdict with screenshots as proof.</p>
+      </div>
+      <ul class="stats">
+        <li><b>6</b><span>tools</span></li>
+        <li><b>12</b><span>automated tests</span></li>
+        <li><b>20</b><span>step limit</span></li>
+      </ul>
+    </header>
+
+    <div class="tester" id="tester">
+      <div class="tester-left">
+        <div class="tester-tabs" role="tablist">
+          <button class="ttab active" data-case="0">01 · Login works</button>
+          <button class="ttab" data-case="1">02 · Wrong password</button>
+          <button class="ttab" data-case="2">03 · Log out <span class="bug">🐞</span></button>
+        </div>
+        <div class="testcase mono" id="testcaseText"></div>
+        <div class="tester-controls">
+          <button class="pill solid" id="runBtn">▶ Run the agent</button>
+          <label class="speed mono small">speed
+            <select id="speedSel"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+          </label>
+          <span class="guess mono small" id="guessBox">Your guess:
+            <button data-g="pass">PASS</button><button data-g="fail">FAIL</button>
+          </span>
+        </div>
+        <ol class="agent-log mono" id="agentLog" aria-live="polite">
+          <li class="placeholder">Pick a test, make a guess, then press <b>Run the agent</b>. You'll see every tool call the LLM makes, live.</li>
+        </ol>
+      </div>
+
+      <div class="tester-right">
+        <div class="browser">
+          <div class="browser-bar">
+            <i></i><i></i><i></i>
+            <div class="url mono small" id="fakeUrl">about:blank</div>
+            <span class="step-count mono small" id="stepCount">step 0 / 20</span>
+          </div>
+          <div class="browser-body" id="fakeBrowser">
+            <div class="fb-blank mono small">Chrome is waiting for the agent…</div>
+          </div>
+          <div class="fake-cursor" id="fakeCursor"></div>
+        </div>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="shots-strip" id="shotsStrip"></div>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="arch-node">📝<b>Plain English</b><span>test case</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node accent-node">🧠<b>LLM</b><span>decides next step</span></div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-node">🛡️<b>Python tool layer</b><span>validates every call · URL allowlist</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">🌐<b>Chrome</b><span>via Selenium</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">✅<b>finish_test</b><span>{ status, reason }</span></div>
+    </div>
+
+    <!-- Real Selenium screenshots go here: drop files into assets/tester/ -->
+    <div class="real-runs">
+      <h4 class="mono small accent">REAL RUNS · SCREENSHOTS FROM MY MACHINE</h4>
+      <div class="real-grid">
+        <figure><img src="assets/tester/real-1.png" alt="Real run 1" onerror="this.parentElement.classList.add('empty')"><figcaption>Chrome driven by the agent</figcaption></figure>
+        <figure><img src="assets/tester/real-2.png" alt="Real run 2" onerror="this.parentElement.classList.add('empty')"><figcaption>Terminal output</figcaption></figure>
+        <figure><img src="assets/tester/real-3.png" alt="Real run 3" onerror="this.parentElement.classList.add('empty')"><figcaption>report.md with screenshots</figcaption></figure>
+        <figure><img src="assets/tester/real-4.png" alt="Real run 4" onerror="this.parentElement.classList.add('empty')"><figcaption>GitHub Actions — 12/12 green</figcaption></figure>
+      </div>
+    </div>
+    <a class="link-out mono small" href="https://github.com/Coolman18181818/plain-english-ui-tester" target="_blank" rel="noopener">View code on GitHub ↗</a>
+  </article>
+
+  <!-- ---------- Project 2: Gourmet Bar ---------- -->
+  <article class="project" id="p-game">
+    <header class="project-head">
+      <div>
+        <span class="mono small dim">02 · TEAM OF 4 · PYTHON ARCADE · PILLOW · IMAGING &amp; SPECIAL EFFECTS</span>
+        <h3>Gourmet Bar — a hand-drawn story game</h3>
+        <p>Follow Sam (yes, me) through a day ending at a café. I built Scene 2: the walkable fake-3D room, the iPad zoom animation and the <b>Cup Dodge</b> mini-game. Below is Cup Dodge, ported to the browser — and the image-effects lab from the same module.</p>
+      </div>
+      <img class="sam-sprite" src="assets/game/idle.png" alt="Sam game character" data-walk="assets/game/walk2.png,assets/game/walk3.png,assets/game/walk4.png,assets/game/walk5.png,assets/game/walk6.png,assets/game/walk7.png">
+    </header>
+
+    <div class="game-tabs">
+      <button class="gtab active" data-pane="dodge">🎮 Play Cup Dodge</button>
+      <button class="gtab" data-pane="fx">🖼️ Image FX Challenge</button>
+    </div>
+
+    <div class="game-pane" id="pane-dodge">
+      <div class="ipad">
+        <canvas id="dodgeCanvas" width="720" height="460" tabindex="0" aria-label="Cup Dodge game"></canvas>
+      </div>
+      <div class="game-side">
+        <h4>Survive 45 seconds.</h4>
+        <ul class="howto">
+          <li><b>Move</b> — arrow keys / WASD (or drag on touch screens)</li>
+          <li><span class="dot red"></span><b>Laser</b> — a dashed warning line flashes, then it fires</li>
+          <li><span class="dot gold"></span><b>Bomb</b> — red circle shows the blast area</li>
+          <li><span class="dot cyan"></span><b>Cutlery</b> — forks spin, knives fly straight</li>
+          <li>❤️ <b>Heart</b> — grab it to get a life back</li>
+        </ul>
+        <p class="mono small dim">Difficulty ramps up over time. Best run: <b id="bestTime">—</b></p>
+      </div>
+    </div>
+
+    <div class="game-pane" id="pane-fx" hidden>
+      <div class="fx">
+        <div class="fx-imgs">
+          <figure><canvas id="fxTarget" width="420" height="234"></canvas><figcaption class="mono small">TARGET</figcaption></figure>
+          <figure><canvas id="fxYours" width="420" height="234"></canvas><figcaption class="mono small">YOURS · <span id="fxMatch">0%</span> match</figcaption></figure>
+        </div>
+        <div class="fx-side">
+          <h4>Recreate the target.</h4>
+          <p class="small">Toggle the same filters I wrote with Pillow (<code>img_filter.py</code>, <code>img_colour.py</code>, <code>img_pixel.py</code>) until your picture matches.</p>
+          <div class="fx-buttons" id="fxButtons"></div>
+          <div class="fx-row">
+            <button class="pill" id="fxNew">New challenge ↻</button>
+            <span class="mono small">Round <b id="fxRound">1</b> · Score <b id="fxScore">0</b></span>
+          </div>
+          <p class="fx-msg mono small" id="fxMsg"></p>
+        </div>
+      </div>
+    </div>
+    <a class="link-out mono small" href="https://github.com/Coolman18181818/gourmet-bar-game" target="_blank" rel="noopener">View code on GitHub ↗</a>
+  </article>
+
+  <!-- ---------- Project 3: WhatsApp Relay ---------- -->
+  <article class="project" id="p-relay">
+    <header class="project-head">
+      <div>
+        <span class="mono small dim">03 · SOLO · PYTHON · SELENIUM · JAVASCRIPT DOM</span>
+        <h3>WhatsApp Web Relay Bot</h3>
+        <p>Watches a chat in real time and forwards every new message to another chat. The hard part: ChromeDriver can't type characters outside Unicode's Basic Multilingual Plane, so emojis vanished. I fixed it by pasting through the clipboard instead of typing.</p>
+      </div>
+    </header>
+    <div class="relay">
+      <div class="phone">
+        <div class="phone-top">Source chat</div>
+        <div class="chat" id="chatA"></div>
+        <form class="chat-input" id="relayForm">
+          <input id="relayInput" maxlength="80" value="Meeting at 3pm 🍜 *bring laptop* 记得带电脑 🚀" aria-label="message">
+          <button>Send</button>
+        </form>
+      </div>
+      <div class="relay-mid">
+        <div class="bot">🤖</div>
+        <label class="switch mono small"><input type="checkbox" id="fixToggle" checked> clipboard fix</label>
+        <p class="small dim" id="relayNote">Fix ON: emoji &amp; 中文 survive.</p>
+      </div>
+      <div class="phone">
+        <div class="phone-top">Destination chat</div>
+        <div class="chat" id="chatB"></div>
+      </div>
+    </div>
+    <a class="link-out mono small" href="https://github.com/Coolman18181818/real-time-whatsApp-relay-SELENIUM-Chromedriver-automation-control-BMP-unicode-fix-clipboard-" target="_blank" rel="noopener">View code on GitHub ↗</a>
+  </article>
+
+  <!-- ---------- More projects grid ---------- -->
+  <div class="more">
+    <a class="card" href="https://github.com/Coolman18181818/internship-management-system" target="_blank" rel="noopener">
+      <div class="card-img"><img src="assets/shots/internship-login.png" alt="Internship Tracker login screen" loading="lazy"></div>
+      <span class="mono small dim">C# · WINFORMS · SQL SERVER · ADO.NET · TEAM OF 4</span>
+      <h4>Internship Tracker System <span>↗</span></h4>
+      <p>Built the Supervisor module. 4 roles, 9-table database, parameterized SQL, SHA-256 passwords — and made it run on any PC with LocalDB.</p>
+    </a>
+    <a class="card" href="https://github.com/Coolman18181818/pylearn-tutorial-site" target="_blank" rel="noopener">
+      <div class="card-img"><img src="assets/shots/pylearn-home.png" alt="PyLearn tutorial site" loading="lazy"></div>
+      <span class="mono small dim">ASP.NET WEB FORMS · C# · HTML/CSS/JS · TEAM OF 2</span>
+      <h4>PyLearn Tutorial Website <span>↗</span></h4>
+      <p>Wrote 7 of 8 commits: progress dashboard, tutorial catalogue, step-by-step lessons and a validated registration form.</p>
+    </a>
+    <a class="card" href="https://github.com/Coolman18181818/smart-campus-parcel-system" target="_blank" rel="noopener">
+      <div class="card-img ds-art" aria-hidden="true">
+        <div class="ds"><span>queue</span><span>min-heap</span><span>circular</span><span>stack ↶</span><span>BST</span></div>
+      </div>
+      <span class="mono small dim">C++17 · DATA STRUCTURES · TEAM</span>
+      <h4>Smart Campus Parcel System <span>↗</span></h4>
+      <p>Built the system controller wiring together 5 hand-written data structures — including a stack with undo.</p>
+    </a>
+    <a class="card" href="https://github.com/Coolman18181818/four-eyes-auto-shop" target="_blank" rel="noopener">
+      <div class="card-img"><img src="assets/shots/foureyes-home.png" alt="Four Eyes Auto Shop" loading="lazy"></div>
+      <span class="mono small dim">JAVA SWING · TEAM OF 4</span>
+      <h4>Four Eyes Auto Shop <span>↗</span></h4>
+      <p>Built the Manager module — staff accounts, service pricing and reports — for a 4-role car-service system.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="journey wrap" id="journey">
+  <span class="mono small accent">✦ JOURNEY</span>
+  <h2 class="big">From arts to AI.</h2>
+
+  <div class="timeline">
+    <div class="tl-line"><span id="tlFill"></span></div>
+
+    <div class="tl-item future">
+      <div class="tl-year">2026</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">NEXT</span>
+        <h4>AI / Software Engineer Intern — <em>your team?</em></h4>
+        <p class="tl-meta mono small">Dec 2026 – May 2027 · 5–6 months · full time</p>
+        <p>Ready to ship real features, learn fast, and bring the setup-script energy.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2026</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">PROJECT</span>
+        <h4>Plain-English UI Tester</h4>
+        <p class="tl-meta mono small">Solo · Python · LLM tool use · Selenium</p>
+        <ul>
+          <li>LLM agent with 6 strictly-typed tools, one allowed website, 20-step limit.</li>
+          <li>Tested without an API key using a fake LLM; CI runs all 12 tests on every push.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">EDUCATION</span>
+        <h4>BSc Computer Science (Artificial Intelligence)</h4>
+        <p class="tl-meta mono small">Asia Pacific University (APU), Bukit Jalil · Nov 2025 – 2027</p>
+        <ul>
+          <li>Current CGPA 3.29 / 4.00.</li>
+          <li>OOP (C#), Java, Data Structures (C++), Web Apps (ASP.NET), Python, SQL, Networking, Linux.</li>
+          <li>Team projects: Internship Tracker, PyLearn, Gourmet Bar, Smart Campus Parcel, Four Eyes Auto Shop.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">HACKATHON</span>
+        <h4>Sui Blockchain Hackathon</h4>
+        <p class="tl-meta mono small">Aug 2025</p>
+        <ul><li>Deployed Move smart contracts to Sui testnet with a TypeScript web front end.</li></ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">PROJECT</span>
+        <h4>WhatsApp Web Relay Bot</h4>
+        <p class="tl-meta mono small">Solo · Python · Selenium · JavaScript</p>
+        <ul>
+          <li>Real-time forwarding with formatting preserved via DOM parsing.</li>
+          <li>Fixed lost emoji &amp; Chinese characters (Unicode BMP limit) with clipboard paste.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-card">
+        <span class="tl-type mono small">EDUCATION</span>
+        <h4>Foundation in Arts</h4>
+        <p class="tl-meta mono small">HELP University, Bukit Damansara · Sep 2023 – 2024</p>
+        <ul><li>Graduated with CGPA 3.50 / 4.00 — then switched lanes to computer science.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono small accent">✦ CONTACT</span>
+    <h2 class="big">Let's build<br>something.</h2>
+    <div class="contact-grid">
+      <a class="c-item" href="mailto:leezhehui051104@gmail.com"><span class="mono small dim">EMAIL</span>leezhehui051104@gmail.com</a>
+      <a class="c-item" href="tel:+60178911733"><span class="mono small dim">PHONE / WHATSAPP</span>+60 17-891 1733</a>
+      <a class="c-item" href="https://github.com/Coolman18181818" target="_blank" rel="noopener"><span class="mono small dim">GITHUB</span>Coolman18181818 ↗</a>
+      <a class="c-item" href="assets/Lee_Zhe_Hui_Resume.pdf" target="_blank" rel="noopener"><span class="mono small dim">RESUME</span>Download PDF ↓</a>
+    </div>
+    <p class="mono small dim foot">© 2026 Lee Zhe Hui (Sam) · Selangor, Malaysia · English · 中文 · 粵語 · Bahasa Melayu · Deutsch (lernend)</p>
+  </div>
+  <div class="giant" aria-hidden="true">SAM LEE</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/tester.js"></script>
+<script src="js/cupdodge.js"></script>
+<script src="js/fx-source.js"></script>
+<script src="js/fxlab.js"></script>
+<script src="js/relay.js"></script>
+</body>
+</html>

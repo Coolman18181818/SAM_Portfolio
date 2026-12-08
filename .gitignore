@@ -1,0 +1,16 @@
+# Private / working files — kept on this PC, never published
+cover-letter.md
+PROMPTS-AND-HOW-TO.md
+*.mp4
+*.mov
+
+# Old placeholders and unused assets
+assets/hero/placeholder-*.jpg
+assets/fx/street.png
+assets/game/happy.png
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vercel

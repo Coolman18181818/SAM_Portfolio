@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam · Lee Zhe Hui — Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080d;--card:#12141e;--line:#23263a;--text:#eef0f7;--dim:#8a8fa8;--accent:#5ae1ff;--pink:#ff4fa3;--green:#3ddc84;--red:#eb374b;
+  --display:'Anton',Impact,sans-serif;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--text);font-family:var(--sans);overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+/* 16:9 stage scaled to fit any screen */
+.stage{position:relative;width:1600px;height:900px;transform-origin:center;flex-shrink:0}
+.slide{position:absolute;inset:0;background:var(--bg);padding:80px 100px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;transform:translateX(40px);overflow:hidden}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-40px)}
+.kicker{font-family:var(--mono);color:var(--accent);font-size:20px;letter-spacing:.06em}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95}
+h2{font-size:96px;margin:18px 0 40px}
+h2 em{font-style:normal;color:var(--accent)}
+p,li{font-size:28px;line-height:1.45;color:#cfd3e6}
+b{color:var(--text)}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 34px}
+.card h3{font-size:34px;margin-bottom:10px}
+.card .tag{font-family:var(--mono);font-size:16px;color:var(--dim);display:block;margin-bottom:10px}
+.card p,.card li{font-size:23px}
+ul{padding-left:30px}
+.num{font-family:var(--display);color:var(--accent);font-size:110px;line-height:1}
+.footer{position:absolute;left:100px;right:100px;bottom:40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:16px;color:var(--dim)}
+
+/* title slide */
+.s-title{padding:0;justify-content:flex-end}
+.s-title .bg{position:absolute;inset:0;background:url(assets/hero/bright.jpg) center/cover;filter:saturate(1.1)}
+.s-title .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,13,.1),rgba(7,8,13,.85))}
+.s-title .inner{position:relative;padding:80px 100px}
+.s-title h1{font-size:300px;letter-spacing:.01em;display:flex;justify-content:space-between;margin-bottom:20px}
+.s-title p{font-size:32px;color:#fff}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:16px;margin-top:20px}
+.node{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;font-size:40px;display:flex;flex-direction:column;gap:6px}
+.node b{font-size:24px}.node span{font-family:var(--mono);font-size:16px;color:var(--dim)}
+.node.hot{border-color:var(--accent);box-shadow:0 0 40px rgba(90,225,255,.15)}
+.arrow{align-self:center;color:var(--accent);font-size:40px}
+.stats{display:flex;gap:70px;margin-top:50px}
+.stats div{display:flex;flex-direction:column}
+.stats span{font-family:var(--mono);font-size:20px;color:var(--dim)}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:22px;border-left:3px solid var(--accent);padding-left:40px;margin-left:120px;position:relative}
+.tl div{position:relative}
+.tl div::before{content:'';position:absolute;left:-52px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl div.next::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 20px var(--pink)}
+.tl .y{position:absolute;left:-180px;top:2px;font-family:var(--display);font-size:38px;color:var(--dim);width:100px;text-align:right}
+.tl p{font-size:26px}
+.tl p b{font-size:30px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pill{display:inline-block;padding:16px 34px;border-radius:999px;background:var(--accent);color:#000;font-weight:700;font-size:26px;text-decoration:none;margin-top:30px}
+.big-contact p{font-size:40px;margin-bottom:10px}
+.nav-ui{position:fixed;right:24px;bottom:18px;font-family:var(--mono);font-size:13px;color:var(--dim);z-index:5;display:flex;gap:10px;align-items:center}
+.nav-ui button{background:#14161f;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--mono)}
+.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);transition:width .4s;z-index:5}
+@media print{
+  html,body{overflow:visible;height:auto}
+  .deck{position:static;display:block}
+  .stage{transform:none!important;width:1600px;height:auto}
+  .slide{position:relative;opacity:1;transform:none;height:900px;page-break-after:always}
+  .nav-ui,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+  <!-- 1 · TITLE -->
+  <section class="slide s-title">
+    <div class="bg"></div>
+    <div class="inner">
+      <span class="kicker">✦ SELF-INTRODUCTION</span>
+      <h1><span>SAM</span><span>LEE</span></h1>
+      <p><b>Lee Zhe Hui</b> · AI Engineer Intern candidate · BSc Computer Science (AI), APU</p>
+      <p class="dim" style="font-size:24px;margin-top:8px">"I build AI agents that click, type and test — so people can spend their time on the fun part."</p>
+    </div>
+  </section>
+
+  <!-- 2 · ABOUT -->
+  <section class="slide">
+    <span class="kicker">01 — WHO I AM</span>
+    <h2>From arts<br>to <em>AI.</em></h2>
+    <div class="cols">
+      <div>
+        <p>Foundation in Arts at HELP University (CGPA 3.50) — then I switched lanes to <b>Computer Science, specialising in AI</b> at Asia Pacific University.</p>
+        <p style="margin-top:22px">That mix is why I care about how software <b>feels</b>, not only whether it runs.</p>
+      </div>
+      <div class="card">
+        <span class="tag">QUICK FACTS</span>
+        <ul>
+          <li>📍 Selangor, Malaysia</li>
+          <li>🎓 APU · Nov 2025 – 2027 · CGPA 3.29</li>
+          <li>🗣️ English · 中文 · 粵語 (native) · Malay (professional) · Deutsch (basic)</li>
+          <li>🟢 Available <b>Dec 2026 – May 2027</b>, full time</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SKILLS -->
+  <section class="slide">
+    <span class="kicker">02 — TOOLBOX</span>
+    <h2>What I work <em>with.</em></h2>
+    <div class="grid3" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><span class="tag">LANGUAGES</span><p>C# · Java · Python · C++ · SQL (T-SQL) · JavaScript · HTML/CSS</p></div>
+      <div class="card"><span class="tag">FRAMEWORKS</span><p>.NET Framework · ASP.NET Web Forms · Windows Forms · ADO.NET · Java Swing</p></div>
+      <div class="card"><span class="tag">AI / LLM</span><p>LLM APIs with tool use · prompt engineering · AI agents · REST APIs · JSON</p></div>
+      <div class="card"><span class="tag">TOOLS</span><p>Git & GitHub Actions · Selenium · pytest · Docker · Linux · Visual Studio · SQL Server</p></div>
+    </div>
+  </section>
+
+  <!-- 4 · FLAGSHIP PROJECT -->
+  <section class="slide">
+    <span class="kicker">03 — FLAGSHIP PROJECT · SOLO</span>
+    <h2 style="margin-bottom:24px">Plain-English <em>UI Tester</em></h2>
+    <p>Write a UI test like you'd explain it to a colleague. An LLM agent runs it in a real Chrome browser and returns <b>pass / fail with screenshots</b>.</p>
+    <div class="flow" style="margin-top:40px">
+      <div class="node">📝<b>Plain English</b><span>test case</span></div><div class="arrow">→</div>
+      <div class="node hot">🧠<b>LLM</b><span>decides next step</span></div><div class="arrow">⇄</div>
+      <div class="node">🛡️<b>Tool layer</b><span>validates · URL allowlist</span></div><div class="arrow">→</div>
+      <div class="node">🌐<b>Chrome</b><span>Selenium</span></div><div class="arrow">→</div>
+      <div class="node">✅<b>finish_test</b><span>{status, reason}</span></div>
+    </div>
+    <div class="stats">
+      <div><b class="num">6</b><span>strict JSON-schema tools</span></div>
+      <div><b class="num">12</b><span>tests in CI, no API key needed</span></div>
+      <div><b class="num">20</b><span>step hard limit</span></div>
+      <div><b class="num">🐞</b><span>planted bug → agent reports FAIL</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · LIVE DEMO -->
+  <section class="slide">
+    <span class="kicker">04 — LIVE DEMO</span>
+    <h2>Let me <em>show</em> you.</h2>
+    <div class="cols">
+      <div>
+        <p>My portfolio isn't just a page to read — the projects are <b>playable</b>:</p>
+        <ul style="margin-top:18px">
+          <li>Watch the testing agent work, step by step — and guess the verdict first</li>
+          <li>Play <b>Cup Dodge</b>, my mini-game from Gourmet Bar</li>
+          <li>Try the <b>Image FX challenge</b> and the emoji/BMP relay bug</li>
+        </ul>
+        <a class="pill" href="index.html#work" target="_blank">Open portfolio ↗</a>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <span class="tag">PRESENTER NOTE</span>
+        <p>Run test <b>03 · Log out</b> live. Ask the interviewer to guess PASS or FAIL first — the agent finds the planted 404 bug.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · MORE PROJECTS -->
+  <section class="slide">
+    <span class="kicker">05 — MORE WORK</span>
+    <h2>Range, not just <em>one trick.</em></h2>
+    <div class="grid3">
+      <div class="card"><span class="tag">C# · WINFORMS · SQL SERVER · TEAM 4</span><h3>Internship Tracker</h3><p>Built the Supervisor module. Parameterized SQL, SHA-256 passwords; made it run on any PC via LocalDB.</p></div>
+      <div class="card"><span class="tag">PYTHON · SELENIUM · JS · SOLO</span><h3>WhatsApp Relay Bot</h3><p>Real-time message forwarding. Fixed lost emoji &amp; 中文 (Unicode BMP limit) via clipboard paste.</p></div>
+      <div class="card"><span class="tag">PYTHON ARCADE · TEAM 4</span><h3>Gourmet Bar</h3><p>Hand-drawn story game. I built the fake-3D room, iPad zoom animation and the Cup Dodge mini-game.</p></div>
+      <div class="card"><span class="tag">ASP.NET WEB FORMS · TEAM 2</span><h3>PyLearn Tutorial Site</h3><p>Wrote 7 of 8 commits: dashboard, catalogue, lessons, validated registration.</p></div>
+      <div class="card"><span class="tag">C++17 · DATA STRUCTURES</span><h3>Smart Campus Parcel</h3><p>System controller wiring 5 hand-written structures: queue, min-heap, circular queue, undo stack, BST.</p></div>
+      <div class="card"><span class="tag">MOVE · TYPESCRIPT</span><h3>Sui Hackathon</h3><p>Aug 2025 — deployed Move smart contracts to Sui testnet with a TypeScript front end.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 · JOURNEY -->
+  <section class="slide">
+    <span class="kicker">06 — JOURNEY</span>
+    <h2>How I got <em>here.</em></h2>
+    <div class="tl">
+      <div><span class="y">2023</span><p><b>Foundation in Arts</b> — HELP University · CGPA 3.50</p></div>
+      <div><span class="y">2025</span><p><b>Sui Blockchain Hackathon</b> — Move contracts + TypeScript front end</p></div>
+      <div><span class="y">2025</span><p><b>BSc Computer Science (AI)</b> — APU · five team projects across C#, Java, C++, Python, ASP.NET</p></div>
+      <div><span class="y">2026</span><p><b>Plain-English UI Tester</b> — solo LLM agent project with CI</p></div>
+      <div class="next"><span class="y" style="color:var(--pink)">NEXT</span><p><b style="color:var(--pink)">Internship with your team</b> — Dec 2026 – May 2027</p></div>
+    </div>
+  </section>
+
+  <!-- 8 · WHAT I BRING -->
+  <section class="slide">
+    <span class="kicker">07 — WHY ME</span>
+    <h2>What I'll <em>bring.</em></h2>
+    <div class="grid3">
+      <div class="card"><h3>🔍 I dig into why</h3><p>Emoji vanishing? Setup only works on one laptop? I find the root cause instead of patching around it.</p></div>
+      <div class="card"><h3>🧪 I test my own work</h3><p>Fake LLM for offline tests, CI on every push, a planted bug to prove the tester tells the truth.</p></div>
+      <div class="card"><h3>🤝 I fit into teams</h3><p>Four team projects, four languages spoken — I communicate early and ask questions before they become problems.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 · THANK YOU -->
+  <section class="slide big-contact" style="justify-content:center">
+    <span class="kicker">✦ THANK YOU</span>
+    <h2 style="font-size:150px">Let's build<br><em>something.</em></h2>
+    <p>✉️ leezhehui051104@gmail.com</p>
+    <p>📱 +60 17-891 1733</p>
+    <p>💻 github.com/Coolman18181818</p>
+    <p class="dim" style="font-size:26px;margin-top:20px">Questions? Happy to walk through any project's code.</p>
+  </section>
+
+</div></div>
+
+<div class="nav-ui"><button id="prevBtn">←</button><span id="count">1 / 9</span><button id="nextBtn">→</button><button id="fsBtn">⛶</button></div>
+<div class="progress" id="progress"></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.transform=`scale(${s})`}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});
+  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='f')toggleFs()});
+document.getElementById('nextBtn').onclick=()=>go(i+1);document.getElementById('prevBtn').onclick=()=>go(i-1);
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.getElementById('fsBtn').onclick=toggleFs;
+document.querySelector('.deck').addEventListener('click',e=>{if(e.target.closest('a,button'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
