@@ -291,3 +291,32 @@ $$('.gtab').forEach(b => b.addEventListener('click', () => {
   $('#pane-fx').hidden = b.dataset.pane !== 'fx';
   window.dispatchEvent(new CustomEvent('gamepane', { detail: b.dataset.pane }));
 }));
+
+/* ---------------- Beyond the code: counters, marquee, lightbox ---------------- */
+(function beyond() {
+  const sec = $('#beyond'); if (!sec) return;
+  $$('.b-group, .b-stats, .b-gallery, .b-why', sec).forEach(el => el.classList.add('rv'));
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.08 });
+  $$('.rv', sec).forEach(el => rio.observe(el));
+
+  const fmt = (el, v) => (el.dataset.prefix || '') + (el.dataset.sep ? v.toLocaleString('en-US') : v) + (el.dataset.suffix || '');
+  const nums = $$('[data-count]', sec);
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count;
+    if (reduceMotion) { el.textContent = fmt(el, end); return; }
+    const t0 = performance.now(), dur = 1400;
+    (function tick(t) { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = fmt(el, v); if (p < 1) requestAnimationFrame(tick); })(t0);
+  }), { threshold: 0.5 });
+  nums.forEach(n => { n.textContent = fmt(n, 0); cio.observe(n); });
+
+  const track = $('.b-track', sec); if (track) track.innerHTML += track.innerHTML;
+
+  const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('p', lb);
+  $$('.b-gallery figure', sec).forEach(f => f.addEventListener('click', () => {
+    const img = $('img', f); lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = $('figcaption', f).textContent; lb.hidden = false;
+  }));
+  const close = () => { lb.hidden = true; lbImg.src = ''; };
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
