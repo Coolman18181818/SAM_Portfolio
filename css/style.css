@@ -72,7 +72,7 @@ h2.big em{font-style:normal;color:var(--accent)}
 /* =========================================================
    SCROLL STORY
    ========================================================= */
-.story{position:relative;height:420vh;background:#000}
+.story{position:relative;height:850vh;background:#000}
 .story-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 #storyCanvas{position:absolute;inset:0;width:100%;height:100%}
 .story-captions{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.25) 45%,transparent 70%)}

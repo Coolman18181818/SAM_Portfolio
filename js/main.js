@@ -228,17 +228,23 @@ $$('a, button, .card, canvas#dodgeCanvas').forEach(el => {
       ctx.globalAlpha = 1;
     }
   }
-  function onScroll() {
-    p = progress();
+  // smoothing: the picture glides toward the scroll position instead of jumping
+  let target = 0;
+  function onScroll() { target = progress(); }
+  function render() {
     bar.style.height = (p * 100) + '%';
     caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.from && p < +c.dataset.to));
     draw();
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', resize);
-  resize(); onScroll();
-  // keep placeholder stars twinkling while visible
-  (function loop() { if (mode === 'placeholder') { const r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) draw(); } requestAnimationFrame(loop); })();
+  resize(); onScroll(); p = target; render();
+  (function loop() {
+    const d = target - p;
+    if (Math.abs(d) > 0.0004) { p = reduceMotion ? target : p + d * 0.07; render(); }
+    else if (mode === 'placeholder') { const r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) draw(); }
+    requestAnimationFrame(loop);
+  })();
 })();
 
 /* =========================================================
