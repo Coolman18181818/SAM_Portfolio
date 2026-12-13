@@ -180,10 +180,9 @@
     <div class="real-runs">
       <h4 class="mono small accent">REAL RUNS · SCREENSHOTS FROM MY MACHINE</h4>
       <div class="real-grid">
-        <figure><img src="assets/tester/real-1.png" alt="Real run 1" onerror="this.parentElement.classList.add('empty')"><figcaption>Chrome driven by the agent</figcaption></figure>
-        <figure><img src="assets/tester/real-2.png" alt="Real run 2" onerror="this.parentElement.classList.add('empty')"><figcaption>Terminal output</figcaption></figure>
-        <figure><img src="assets/tester/real-3.png" alt="Real run 3" onerror="this.parentElement.classList.add('empty')"><figcaption>report.md with screenshots</figcaption></figure>
-        <figure><img src="assets/tester/real-4.png" alt="Real run 4" onerror="this.parentElement.classList.add('empty')"><figcaption>GitHub Actions — 12/12 green</figcaption></figure>
+        <figure class="wide"><a href="assets/tester/run-terminal.png" target="_blank" rel="noopener"><img src="assets/tester/run-terminal.png" alt="Terminal output of python run_test.py --all: tests 01 and 02 pass, test 03 fails on a 404 after Log out, summary 2/3 passed" onerror="this.closest('figure').classList.add('empty')"></a><figcaption>Terminal · 3 real Claude Sonnet 5.5 runs: 2 PASS, and the planted logout bug correctly FAILS</figcaption></figure>
+        <figure><a href="assets/tester/run-dashboard.png" target="_blank" rel="noopener"><img src="assets/tester/run-dashboard.png" alt="Screenshot the agent took after logging in: the Intern Portal dashboard showing Welcome, student" onerror="this.closest('figure').classList.add('empty')"></a><figcaption>Screenshot the agent took: login passed</figcaption></figure>
+        <figure><a href="assets/tester/run-logout-404.png" target="_blank" rel="noopener"><img src="assets/tester/run-logout-404.png" alt="Screenshot the agent took after clicking Log out: a 404 File not found page" onerror="this.closest('figure').classList.add('empty')"></a><figcaption>Bug caught: 404 after Log out</figcaption></figure>
       </div>
     </div>
     <a class="link-out mono small" href="https://github.com/Coolman18181818/plain-english-ui-tester" target="_blank" rel="noopener">View code on GitHub ↗</a>
