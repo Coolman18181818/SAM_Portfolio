@@ -1,6 +1,6 @@
 # Sam · Lee Zhe Hui: Portfolio
 
-My personal portfolio site. I'm a Computer Science (AI) student at Asia Pacific University (APU), looking for an AI / Software Engineer internship from **Dec 2026 to May 2027**.
+My personal portfolio site. I'm a Computer Science (AI) student at Asia Pacific University (APU), looking for an AI / Software Engineer internship from **4 Jan to 23 Apr 2027** (16 weeks).
 
 Instead of only describing my projects, the site lets visitors **try** them:
 
